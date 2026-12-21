@@ -26,10 +26,17 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-import keras
-from keras import layers
 import numpy as np
 import tensorflow as tf
+
+# Keras 3 / tf.keras compatibility (prefer tf.keras for TF pipeline stability)
+try:
+    from tensorflow import keras
+    from tensorflow.keras import layers
+except Exception:
+    import keras
+    from keras import layers
+
 
 from src.preprocess import CLASS_LABELS, NUM_CLASSES, clean_text
 

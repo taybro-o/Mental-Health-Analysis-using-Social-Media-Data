@@ -28,7 +28,10 @@ import pandas as pd
 import seaborn as sns
 from sklearn.metrics import classification_report, confusion_matrix, f1_score
 import tensorflow as tf
-import keras
+try:
+    from tensorflow import keras
+except Exception:
+    import keras
 
 from src.model import build_cedv_model, load_glove_embeddings, simplex_distribution, zscore_distribution
 from src.preprocess import (
